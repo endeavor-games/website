@@ -38,7 +38,7 @@ const games = defineCollection({
             }),
           ).optional(),
         /** Cores da seção do jogo na home. */
-        colors: z.object({ bg: hex, fg: hex }).optional(),
+        colors: z.object({ bg: hex, fg: hex, light: z.object({ bg: hex, fg: hex }).optional() }).optional(),
         /** Cartas para experimentar na home. */
         cards: z.array(z.object({ src: image(), alt: z.string(), pick: z.string(), role: z.string() })).optional(),
         notice: z.string().optional(),

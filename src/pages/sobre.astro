@@ -21,22 +21,22 @@ const games = sortGames(
   <div class="wrap">
   <section class="py-16 sm:py-24">
     <div class="max-w-2xl space-y-6 text-xl leading-relaxed">
-      <p>
+      <p data-reveal>
         A gente faz jogos simples. Nada de manual e nada de tentar descobrir sozinho o que fazer: o próprio jogo
         orienta quem está jogando, e dá para começar logo de cara.
       </p>
-      <p>
+      <p data-reveal>
         A gente gosta de jogos fáceis de entender e difíceis de largar. Por isso cuida do começo de cada jogo
         tanto quanto do resto, para que ninguém desista antes de se divertir.
       </p>
-      <p>
+      <p data-reveal>
         O código do FF15 está público no <a href="https://github.com/endeavor-games/ff15" class="text-link underline underline-offset-4">GitHub</a>. Se bateu a curiosidade, é só dar uma olhada.
       </p>
     </div>
   </section>
 
   <section aria-labelledby="jogos-sobre" class="pb-20 sm:pb-32">
-    <h2 id="jogos-sobre" class="font-display text-3xl sm:text-5xl">Nossos jogos</h2>
+    <h2 id="jogos-sobre" class="font-display text-3xl sm:text-5xl" data-reveal>Nossos jogos</h2>
     <GameLinks games={games} />
   </section>
 

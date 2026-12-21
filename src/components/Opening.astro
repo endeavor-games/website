@@ -1,0 +1,149 @@
+---
+import Nav from "./Nav.astro";
+
+/*
+ * Abertura da home: uma capa com um furo em forma de play. O primeiro jogo fica
+ * atrás dela, e a rolagem abre o furo até a capa sumir.
+ */
+const round = 0.17;
+const corners = [0, 1, 2].map((i) => {
+  const a = (i * 2 * Math.PI) / 3;
+  return [Math.cos(a), Math.sin(a)];
+});
+const toward = (p: number[], q: number[], k: number) => [p[0] + (q[0] - p[0]) * k, p[1] + (q[1] - p[1]) * k];
+const points = corners.flatMap((c, i) => {
+  const from = toward(c, corners[(i + 2) % 3], round);
+  const to = toward(c, corners[(i + 1) % 3], round);
+  return Array.from({ length: 9 }, (_, s) => toward(toward(from, c, s / 8), toward(c, to, s / 8), s / 8));
+});
+const tri = points
+  .concat([points[0]])
+  .map(([x, y]) => `calc(var(--x) + ${x.toFixed(4)} * var(--r)) calc(var(--y) + ${y.toFixed(4)} * var(--r))`);
+const hole = `clip-path:polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,${tri.join(",")},0 0)`;
+---
+
+<div class="open" data-open>
+  <div class="pin">
+    <div class="rim" style={hole} aria-hidden="true"></div>
+    <div class="cover" data-field style={hole}>
+      <canvas aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full"></canvas>
+      <Nav />
+      <div id="conteudo" class="wrap say"><slot /></div>
+      <div class="wrap pb-5">
+        <button data-pause type="button" hidden class="cursor-pointer py-1 text-sm underline underline-offset-4">
+          Pausar o fundo
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  import "../scripts/field";
+  import { animate, onScroll } from "animejs";
+
+  const open = document.querySelector<HTMLElement>("[data-open]")!;
+  const stage = document.querySelector<HTMLElement>("[data-stage]");
+  const wide = matchMedia("(prefers-reduced-motion: no-preference) and (min-height: 36rem)");
+  let running: ReturnType<typeof animate> | undefined;
+
+  function sync() {
+    running?.revert();
+    running = undefined;
+    const live = wide.matches && !!stage;
+    open.classList.toggle("live", live);
+    stage?.classList.toggle("live", live);
+    if (!live) return;
+    running = animate(open, {
+      "--z": [0, 1],
+      ease: "linear",
+      autoplay: onScroll({ target: open, enter: "start start", leave: "end end", sync: 0.7 }),
+    });
+  }
+  sync();
+  wide.addEventListener("change", sync);
+
+  // Quem volta com o teclado para o menu precisa ver a capa de novo.
+  open.addEventListener("focusin", () => {
+    if (scrollY > 40 && open.matches(":has(:focus-visible)")) scrollTo({ top: 0, behavior: "instant" });
+  });
+</script>
+
+<style>
+  .open {
+    --z: 0;
+    --e: calc(var(--z) * var(--z));
+    --x0: 50%;
+    --y0: 29%;
+    --r0: min(36vw, 18svh);
+    --x: calc(var(--x0) + (50% - var(--x0)) * var(--e));
+    --y: calc(var(--y0) + (50% - var(--y0)) * var(--e));
+    position: relative;
+    z-index: 2;
+    height: calc(2 * var(--screen));
+    margin-bottom: calc(-2 * var(--screen));
+    pointer-events: none;
+  }
+  .pin {
+    position: relative;
+    height: var(--screen);
+    overflow: hidden;
+  }
+  .live .pin {
+    position: sticky;
+    top: 0;
+  }
+  .rim,
+  .cover {
+    position: absolute;
+    inset: 0;
+  }
+  /* O raio final cobre qualquer tela: o círculo dentro do triângulo tem metade dele. */
+  .rim {
+    --r: calc(var(--r0) + (100vw + 100vh) * var(--e));
+    background: var(--play);
+  }
+  .cover {
+    --r: calc(var(--r0) + 1.7rem + (100vw + 100vh) * var(--e));
+    display: flex;
+    flex-direction: column;
+    isolation: isolate;
+    background: var(--hero);
+    color: var(--on-hero);
+    pointer-events: auto;
+  }
+  canvas {
+    color: var(--dot);
+  }
+  .cover :global(:focus-visible) {
+    outline-color: var(--on-hero);
+  }
+  .say {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding-bottom: 1rem;
+    opacity: calc(1 - var(--z) * 2.4);
+  }
+  @media (min-width: 64rem), (min-width: 36rem) and (orientation: landscape) {
+    .open {
+      --x0: 75%;
+      --y0: 50svh;
+      --r0: min(22vw, 40svh);
+    }
+    .say :global(p) {
+      max-width: 52vw;
+    }
+    .say {
+      justify-content: center;
+    }
+  }
+  /* Celular deitado: a abertura é mais alta que a tela, então o texto sobe. */
+  @media (max-height: 35.99rem) and (orientation: landscape) {
+    .say {
+      justify-content: flex-start;
+    }
+  }
+</style>

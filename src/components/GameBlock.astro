@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
+import { colorVars } from "../lib/colors";
 import { gameActions } from "../lib/games";
 import { withBase } from "../lib/paths";
 import CardWall from "./CardWall.astro";
@@ -9,8 +10,10 @@ import Scoreboard from "./Scoreboard.astro";
 
 interface Props {
   game: CollectionEntry<"games">;
+  /** Fica atrás da capa da home, que se abre em cima dele. */
+  opening?: boolean;
 }
-const { game } = Astro.props;
+const { game, opening = false } = Astro.props;
 const { data } = game;
 const actions = gameActions({ slug: game.id, ...data });
 const score = data.title.match(/^(\d+) a (\d+)$/);
@@ -20,20 +23,21 @@ const story = data.cards &&
     { src: data.cover, alt: data.coverAlt!, title: data.coverTitle ?? data.title, text: data.coverText ?? data.tagline, facts: data.coverFacts, detail: data.coverDetail },
     ...(data.screenshots ?? []),
   ];
-const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
+const style = colorVars(data.colors, "--gbg", "--gfg") || "--gbg:var(--surface);--gfg:var(--text)";
 ---
 
-<article class="game overflow-x-clip" style={`--gbg:${colors.bg};--gfg:${colors.fg}`}>
+<article class="game overflow-x-clip" style={style}>
   {data.wall && <CardWall cards={data.wall} />}
-  <div data-head class:list={["wrap relative", data.wall ? "over-wall" : "pt-16 sm:pt-24"]}>
+  <div data-stage={opening ? "" : undefined} class:list={{ stage: opening }}>
+  <div class:list={["wrap relative", data.wall ? "over-wall" : "pt-16 sm:pt-24"]}>
     {
       score ? (
         <Scoreboard title={data.title} home={Number(score[1])} away={Number(score[2])} />
       ) : (
-        <h3 class="font-display text-[clamp(4.5rem,17vw,14rem)]">{data.title}</h3>
+        <h3 class="font-display text-[clamp(4.5rem,15.5vw,14rem)]">{data.title}</h3>
       )
     }
-    <div class:list={["mt-6 flex gap-x-12 gap-y-8", data.wall ? "flex-col items-start" : "flex-wrap items-end justify-between"]}>
+    <div data-reveal={data.wall ? undefined : ""} class:list={["mt-6 flex gap-x-12 gap-y-8", data.wall ? "flex-col items-start" : "flex-wrap items-end justify-between"]}>
       <div>
         <p class="max-w-md text-2xl font-semibold leading-snug sm:text-3xl">{data.tagline}</p>
         {data.intro && <p class="mt-4 max-w-lg text-lg leading-relaxed sm:text-xl">{data.intro}</p>}
@@ -71,16 +75,17 @@ const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
       )
     }
   </div>
+  </div>
   {
     story && (
-      <>
+      <div class="after">
         <GameStory cards={data.cards!} lineup={data.lineup ?? []} screens={story} />
         <div class="wrap pt-10 pb-20 text-center sm:pb-28">
           <a href={withBase(actions.learn)} class="btn game-main">
             Ver tudo sobre {data.title}
           </a>
         </div>
-      </>
+      </div>
     )
   }
 </article>
@@ -92,7 +97,7 @@ const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
   /* O título fica embaixo, com o paredão de cartas ocupando o resto. */
   .over-wall {
     display: flex;
-    min-height: 92svh;
+    min-height: var(--screen);
     flex-direction: column;
     justify-content: flex-end;
     padding-block: 48svh 3rem;
@@ -102,10 +107,31 @@ const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
       padding-top: 6rem;
     }
   }
-  .game:has([data-plate]) {
+  /* Uma tela a mais: antes do bloco, ou com ele parado enquanto a capa se abre. */
+  .stage:not(:global(.live))::before,
+  .stage:global(.live)::after {
+    content: "";
+    display: block;
+    height: var(--screen);
+  }
+  .stage:global(.live) > div {
+    position: sticky;
+    top: 0;
+  }
+  /* Sem a história ligada, o paredão fica só atrás do título. */
+  .game > :global(.wall:not(.follow)) ~ .after {
+    position: relative;
+    background: var(--gbg);
+  }
+  :global(:root[data-theme="light"]) .game:has([data-plate]) {
     /* Mira de FPS no lugar do cursor. */
     cursor:
       url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 3v8M16 21v8M3 16h8M21 16h8' stroke='%231E0F30' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%231E0F30'/%3E%3C/svg%3E") 16 16,
+      crosshair;
+  }
+  :global(:root[data-theme="dark"]) .game:has([data-plate]) {
+    cursor:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M16 3v8M16 21v8M3 16h8M21 16h8' stroke='%23FFC93C' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='1.5' fill='%23FFC93C'/%3E%3C/svg%3E") 16 16,
       crosshair;
   }
   .game {

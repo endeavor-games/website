@@ -1,11 +1,8 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import cartas from "../assets/ff15/guia-cartas.webp";
-import escolher from "../assets/ff15/guia-escolher.webp";
-import mundial from "../assets/ff15/guia-mundial.webp";
-import Hero from "../components/Hero.astro";
+import Guide from "../components/Guide.astro";
+import Opening from "../components/Opening.astro";
 import GameBlock from "../components/GameBlock.astro";
 import { sortGames } from "../lib/games";
 import { withBase } from "../lib/paths";
@@ -20,78 +17,27 @@ const games = sortGames(all.map((entry) => ({ entry, title: entry.data.title, or
   title="Endeavor Games"
   description="Jogos fáceis de começar e difíceis de largar. Um estúdio de jogos simples e guiados."
 >
-  <Hero game>
-    <h1 class="font-display max-w-[14ch] text-balance text-[clamp(2.6rem,6.3vw,7rem)]">
+  <Opening>
+    <h1 class="font-display max-w-[14ch] text-balance text-[clamp(2rem,min(11vw,6svh),3.75rem)] lg:text-[clamp(3rem,min(5.5vw,11svh),5rem)]">
       Jogos fáceis de começar e difíceis de largar.
     </h1>
-    <p class="mt-6 text-xl sm:text-2xl">Um estúdio de jogos simples e guiados.</p>
-    <a href={withBase("/#jogos")} class="btn mt-8 bg-white text-brand">Ver os jogos</a>
-  </Hero>
+    <p class="mt-4 text-lg sm:mt-6 sm:text-2xl">Um estúdio de jogos simples e guiados.</p>
+    <a href={withBase("/#jogos")} class="btn btn-hero mt-6 sm:mt-8">Ver os jogos</a>
+  </Opening>
 
-  <section id="jogos" aria-labelledby="jogos-titulo">
+  <section class="relative" aria-labelledby="jogos-titulo">
+    <span id="jogos" class="jump"></span>
     <h2 id="jogos-titulo" class="sr-only">Jogos</h2>
-    {games.map((game) => <GameBlock game={game} />)}
+    {games.map((game, i) => <GameBlock game={game} opening={i === 0} />)}
   </section>
 
-  <section class="wrap grid items-center gap-14 py-20 sm:py-32 lg:grid-cols-2">
-    <div>
-      <h2 class="font-display text-4xl sm:text-6xl">O próprio jogo mostra o que fazer.</h2>
-      <p class="mt-6 max-w-xl text-xl text-muted">
-        Nada de manual. É assim que a gente faz jogos na Endeavor: você aperta o play e o resto o jogo ensina.
-      </p>
-      <a href={withBase("/sobre")} class="btn mt-8 bg-accent text-on-accent">Sobre a Endeavor</a>
-    </div>
-    <ul class="guide">
-      <li>
-        <Image src={cartas} alt="Aviso do FF15: passe o mouse para ver a rota e selecione um pro-player." />
-        <p>Explica a rodada na hora em que ela começa.</p>
-      </li>
-      <li>
-        <Image src={escolher} alt="Botão Escolher, em dourado, na carta de um jogador do FF15." />
-        <p>Deixa claro onde apertar.</p>
-      </li>
-      <li>
-        <Image src={mundial} alt="Botão Iniciar Mundial dos Campeões, do FF15." />
-        <p>Fechou o time? O próximo passo já está ali.</p>
-      </li>
-    </ul>
-  </section>
+  <Guide />
 </BaseLayout>
 
 <style>
-  .guide {
-    display: grid;
-    gap: 2rem;
-    border-radius: 2rem;
-    background: var(--brand);
-    padding: clamp(1.5rem, 4vw, 3rem);
-    color: #fff;
-  }
-  .guide :global(img) {
-    width: auto;
-    max-width: 100%;
-    height: auto;
-    max-height: 6rem;
-    border-radius: 0.6rem;
-  }
-  .guide li:first-child :global(img) {
-    max-height: none;
-    width: 100%;
-  }
-  .guide p {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 0.75rem;
-    font-size: 1.125rem;
-    font-weight: 600;
-  }
-  .guide p::before {
-    content: "";
-    flex: none;
-    width: 0.8rem;
-    height: 0.95rem;
-    margin-top: 0.35rem;
-    background: var(--play);
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  /* Para na tela em que a capa já abriu por inteiro. */
+  .jump {
+    position: absolute;
+    top: var(--screen);
   }
 </style>

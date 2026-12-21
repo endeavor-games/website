@@ -10,8 +10,8 @@ const named = (html: string) => imgs(html).filter((t) => !/ alt(=""|[\s>])/.test
 
 describe("imagens dos jogos", () => {
   it("a home mostra as cartas e as telas do FF15 e o painel tipográfico do 13 a 0", () => {
-    // 5 cartas, 3 já no time, 4 telas e 3 recortes
-    expect(named(home)).toHaveLength(15);
+    // 5 cartas, 3 já no time, 4 telas e o guia
+    expect(named(home)).toHaveLength(13);
     expect(home).toMatch(/data-plate[^>]*>\s*<h3[^>]*>13 a 0/);
   });
   it("a página do FF15 mostra a capa e três telas com título", () => {

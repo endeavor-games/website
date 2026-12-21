@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from "astro:content";
+import { colorVars } from "../lib/colors";
 import { gameActions } from "../lib/games";
 import { withBase } from "../lib/paths";
 
@@ -12,11 +13,11 @@ const { games } = Astro.props;
 <ul class="mt-8 grid gap-4">
   {
     games.map((g) => (
-      <li>
+      <li data-reveal>
         <a
           href={withBase(gameActions({ slug: g.id, ...g.data }).learn)}
           class="row"
-          style={g.data.colors && `--gbg:${g.data.colors.bg};--gfg:${g.data.colors.fg}`}
+          style={colorVars(g.data.colors, "--gbg", "--gfg")}
         >
           <span class="font-display text-5xl sm:text-7xl">{g.data.title}</span>
           <span class="text-lg font-semibold sm:text-xl">{g.data.tagline}</span>

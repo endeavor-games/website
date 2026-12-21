@@ -1,0 +1,39 @@
+<a href="#" class="top" data-top aria-label="Voltar ao topo">
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 L24 10 L40 34 Z" stroke-width="5" stroke-linejoin="round"></path></svg>
+</a>
+
+<style>
+  .top {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 5;
+    display: grid;
+    width: 3.25rem;
+    height: 3.25rem;
+    place-items: center;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--brand);
+    transition:
+      opacity 0.25s,
+      translate 0.25s,
+      visibility 0.25s;
+  }
+  .top:global(.away) {
+    visibility: hidden;
+    opacity: 0;
+    translate: 0 1rem;
+  }
+  svg {
+    width: 1.5rem;
+    transition: transform 0.25s;
+  }
+  .top:hover svg {
+    transform: translateY(-3px);
+  }
+  path {
+    fill: var(--play);
+    stroke: var(--play);
+  }
+</style>

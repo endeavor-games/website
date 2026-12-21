@@ -168,7 +168,7 @@ const mid = (cards.length - 1) / 2;
     width: 0.7rem;
     height: 0.8rem;
     margin-top: 0.35rem;
-    background: var(--play);
+    background: var(--mark);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   .frame {
@@ -406,10 +406,10 @@ const mid = (cards.length - 1) / 2;
         });
         // Passado o título, o paredão vira fundo.
         const right = wall.querySelectorAll("[data-side=right]");
-        const head = game.querySelector<HTMLElement>("[data-head]")!;
+        const stage = game.querySelector<HTMLElement>("[data-stage]") ?? wall;
         const small = matchMedia("(max-width: 47.99rem)").matches;
         const dim = small ? wall : right;
-        running.push(animate(dim, { opacity: [1, 0.12], ease: "linear", autoplay: scrub(head, "end end", "center end") }));
+        running.push(animate(dim, { opacity: [1, 0.12], ease: "linear", autoplay: scrub(stage, "end end", "center end") }));
       }
     };
     const stop = () => {

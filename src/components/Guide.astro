@@ -1,0 +1,169 @@
+---
+import { Image } from "astro:assets";
+import draft from "../assets/ff15/draft.webp";
+import { withBase } from "../lib/paths";
+
+/** `at` é a área da tela que o passo destaca: x, y, largura e altura, de 0 a 1. */
+const steps = [
+  { title: "Diz o que fazer agora", text: "A rodada começa com a instrução na tela.", at: [0.436, 0.14, 0.542, 0.104], zoom: 1.6 },
+  { title: "Mostra o que falta", text: "O mapa marca as posições que ainda estão abertas.", at: [0.03, 0.074, 0.356, 0.525], zoom: 1.55 },
+  { title: "Deixa claro onde apertar", text: "Cada carta tem um botão só: Escolher.", at: [0.804, 0.28, 0.158, 0.32], zoom: 2 },
+];
+const clamp = (n: number, min: number) => Math.max(min, Math.min(0, n));
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+const vars = ({ at: [x, y, w, h], zoom }: (typeof steps)[number]) =>
+  `--k:${zoom};--tx:${pct(clamp(0.5 - zoom * (x + w / 2), 1 - zoom))};--ty:${pct(clamp(0.5 - zoom * (y + h / 2), 1 - zoom))};` +
+  `--l:${pct(x)};--t:${pct(y)};--w:${pct(w)};--h:${pct(h)}`;
+---
+
+<section class="wrap guide" data-guide>
+  <div class="intro" data-reveal>
+    <h2 class="font-display text-4xl sm:text-6xl">O próprio jogo mostra o que fazer.</h2>
+    <p class="mt-6 max-w-xl text-xl text-muted">
+      Nada de manual. É assim que a gente faz jogos na Endeavor: você aperta o play e o resto o jogo ensina.
+    </p>
+  </div>
+  <div class="view">
+    <div class="screen">
+      <div class="camera">
+        <Image
+          src={draft}
+          alt="Tela do draft do FF15, com o mapa, as posições abertas e cinco cartas para escolher."
+          widths={[960, 1600, 2480]}
+          sizes="(min-width: 64rem) 110vw, 200vw"
+        />
+        <span class="ring" aria-hidden="true"></span>
+      </div>
+    </div>
+  </div>
+  <ol class="steps">
+    {
+      steps.map((s) => (
+        <li data-step={vars(s)}>
+          <h3 class="font-display text-2xl sm:text-4xl xl:text-5xl">{s.title}</h3>
+          <p class="mt-3 text-lg sm:text-xl">{s.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <a href={withBase("/sobre")} class="btn bg-accent text-on-accent w-fit">Sobre a Endeavor</a>
+</section>
+
+<script>
+  // O passo que cruza o meio da tela conduz a câmera.
+  for (const guide of document.querySelectorAll<HTMLElement>("[data-guide]")) {
+    const camera = guide.querySelector<HTMLElement>(".camera")!;
+    const steps = [...guide.querySelectorAll<HTMLElement>("[data-step]")];
+    guide.classList.add("live");
+    const go = (step: HTMLElement) => {
+      steps.forEach((s) => s.classList.toggle("on", s === step));
+      camera.style.cssText = step.dataset.step!;
+      camera.classList.add("on");
+    };
+    go(steps[0]);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && go(e.target as HTMLElement)),
+      { rootMargin: matchMedia("(min-width: 64rem)").matches ? "-50% 0px -50% 0px" : "-72% 0px -28% 0px" },
+    );
+    steps.forEach((s) => io.observe(s));
+  }
+</script>
+
+<style>
+  .guide {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 5rem;
+  }
+  .screen {
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background: #050a18;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+  .camera {
+    position: relative;
+    transform: translate(var(--tx, 0), var(--ty, 0)) scale(var(--k, 1));
+    transform-origin: 0 0;
+    transition: transform 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .camera :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  /* A sombra enorme escurece tudo o que está fora do destaque. */
+  .ring {
+    position: absolute;
+    left: var(--l, 0);
+    top: var(--t, 0);
+    width: var(--w, 100%);
+    height: var(--h, 100%);
+    border-radius: 0.6rem;
+    box-shadow:
+      0 0 0 2px var(--play),
+      0 0 0 200vmax rgb(3 6 16 / 0.5);
+    opacity: 0;
+    transition:
+      left 0.9s cubic-bezier(0.65, 0, 0.2, 1),
+      top 0.9s cubic-bezier(0.65, 0, 0.2, 1),
+      width 0.9s cubic-bezier(0.65, 0, 0.2, 1),
+      height 0.9s cubic-bezier(0.65, 0, 0.2, 1);
+  }
+  .camera:global(.on) .ring {
+    opacity: 1;
+  }
+  .steps {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .steps li {
+    transition: opacity 0.4s;
+  }
+  .live .steps li:not(:global(.on)) {
+    opacity: 0.55;
+  }
+  .live .view {
+    position: sticky;
+    top: 1rem;
+    z-index: 1;
+  }
+  .live .steps li {
+    min-height: 32svh;
+  }
+  @media (min-width: 64rem) {
+    .guide {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+      column-gap: 4rem;
+      padding-block: 8rem 7rem;
+    }
+    .intro {
+      grid-column: 1 / -1;
+      max-width: 56rem;
+    }
+    .view {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .live .view {
+      top: 0;
+      display: grid;
+      height: 100svh;
+      margin-block: -8svh;
+      align-items: center;
+    }
+    .steps {
+      grid-row: 2;
+      gap: 0;
+    }
+    .live .steps li {
+      display: flex;
+      min-height: 40svh;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .live .steps {
+      padding-block: 30svh;
+    }
+  }
+</style>

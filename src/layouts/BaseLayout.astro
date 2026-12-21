@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import BackToTop from "../components/BackToTop.astro";
 import Footer from "../components/Footer.astro";
 import { withBase } from "../lib/paths";
 
@@ -56,6 +57,10 @@ const fullTitle = title === "Endeavor Games" ? title : `${title} · Endeavor Gam
       <slot />
     </main>
     <Footer />
+    <BackToTop />
+    <script>
+      import "../scripts/site";
+    </script>
   </body>
 </html>
 

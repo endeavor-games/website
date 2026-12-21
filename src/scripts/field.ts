@@ -1,5 +1,3 @@
-import { nextSpot, resultText, windowFor } from "../lib/game";
-
 type P = { x: number; y: number };
 
 const root = document.querySelector<HTMLElement>("[data-field]");
@@ -9,10 +7,6 @@ if (root && canvas && ctx) start(root, canvas, ctx);
 
 function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const target = root.querySelector<HTMLButtonElement>("[data-target]");
-  const area = root.querySelector<HTMLElement>("[data-area]");
-  const status = root.querySelector<HTMLElement>("[data-status]");
-  const score = root.querySelector<HTMLElement>("[data-score]");
   const pause = root.querySelector<HTMLButtonElement>("[data-pause]");
 
   let w = 0;
@@ -25,10 +19,9 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
   let last = 0;
   let focus: P = { x: 0, y: 0 };
   let aim: P = { x: 0, y: 0 };
-  const dot = getComputedStyle(root).getPropertyValue("--dot").trim();
+  let dot = "";
   /** Áreas de texto: os plays recuam atrás delas para não atrapalhar a leitura. */
   let quiet: { l: number; t: number; r: number; b: number }[] = [];
-  const ripples: { p: P; t: number }[] = [];
 
   function resize() {
     const r = root.getBoundingClientRect();
@@ -43,7 +36,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    place(spot);
+    aim = { x: w * 0.72, y: h * 0.5 };
     focus = { ...aim };
     draw();
   }
@@ -58,12 +51,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
         const dx = focus.x - x;
         const dy = focus.y - y;
         const dist = Math.hypot(dx, dy);
-        let k = (wave + 1) / 2;
-        for (const r of ripples) {
-          const age = (clock - r.t) / 1000;
-          const ring = Math.hypot(r.p.x - x, r.p.y - y) - age * 760;
-          k += Math.exp(-(ring * ring) / 3600) * Math.max(0, 1.5 - age);
-        }
+        const k = (wave + 1) / 2;
         const near = Math.exp(-dist / 260) * 0.35;
         const size = gap * (0.1 + 0.24 * Math.min(1.5, k + near));
         const hush = quiet.some((q) => x > q.l && x < q.r && y > q.t && y < q.b) ? 0.22 : 1;
@@ -89,7 +77,6 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
     const ease = 1 - Math.exp(-dt / 160);
     focus.x += (aim.x - focus.x) * ease;
     focus.y += (aim.y - focus.y) * ease;
-    while (ripples.length && clock - ripples[0].t > 1500) ripples.shift();
     draw();
     raf = requestAnimationFrame(frame);
   }
@@ -102,89 +89,29 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
       raf = requestAnimationFrame(frame);
     } else {
       focus = { ...aim };
-      ripples.length = 0;
       draw();
     }
     if (pause) pause.hidden = reduced.matches;
   }
 
-  // ---- joguinho ----
-  let spot: P = { x: 0.62, y: 0.5 };
-  let hits = 0;
-  let playing = false;
-  let timer = 0;
-  let best = 0;
-  try {
-    best = Number(localStorage.getItem("recorde")) || 0;
-  } catch (e) {}
-
-  function place(p: P) {
-    spot = p;
-    if (!target || !area) {
-      aim = { x: w * 0.8, y: h * 0.5 };
-      return;
-    }
-    const a = area.getBoundingClientRect();
-    const r = root.getBoundingClientRect();
-    const s = target.offsetWidth;
-    const x = a.left - r.left + p.x * (a.width - s);
-    const y = a.top - r.top + p.y * (a.height - s);
-    target.style.transform = `translate(${x}px, ${y}px)`;
-    aim = { x: x + s / 2, y: y + s / 2 };
-  }
-
-  function arm() {
-    const ms = windowFor(hits);
-    clearTimeout(timer);
-    timer = window.setTimeout(end, ms);
-    target!.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    target!
-      .querySelector("svg")!
-      .animate([{ transform: "scale(1)" }, { transform: "scale(0.35)" }], { duration: ms, fill: "forwards" });
-  }
-
-  function end() {
-    playing = false;
-    if (hits > best) {
-      best = hits;
-      try {
-        localStorage.setItem("recorde", String(best));
-      } catch (e) {}
-    }
-    target!.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-    target!.dataset.idle = "";
-    status!.textContent = `${resultText(hits, best)} Aperte o play para tentar de novo.`;
-    if (paused || reduced.matches) sync();
-  }
-
-  target?.addEventListener("click", () => {
-    if (!playing) {
-      playing = true;
-      hits = 0;
-      delete target.dataset.idle;
-      status!.textContent = "Não deixe o play sumir.";
-    }
-    hits++;
-    score!.textContent = String(hits);
-    if (!paused && !reduced.matches) ripples.push({ p: { ...aim }, t: clock });
-    place(nextSpot(spot));
-    arm();
-    if (paused || reduced.matches) sync();
-  });
-
   pause?.addEventListener("click", () => {
     paused = !paused;
     pause.textContent = paused ? "Mover o fundo" : "Pausar o fundo";
+    document.documentElement.classList.toggle("paused", paused);
     sync();
   });
 
-  // Nas páginas sem joguinho, os plays seguem o cursor.
-  if (!target) {
-    root.addEventListener("pointermove", (e) => {
-      const r = root.getBoundingClientRect();
-      aim = { x: e.clientX - r.left, y: e.clientY - r.top };
-    });
-  }
+  root.addEventListener("pointermove", (e) => {
+    const r = root.getBoundingClientRect();
+    aim = { x: e.clientX - r.left, y: e.clientY - r.top };
+  });
+
+  const recolor = () => {
+    dot = getComputedStyle(canvas).color;
+    draw();
+  };
+  recolor();
+  new MutationObserver(recolor).observe(document.documentElement, { attributeFilter: ["data-theme"] });
 
   new ResizeObserver(resize).observe(root);
   new IntersectionObserver(([e]) => {
@@ -193,8 +120,5 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
   }).observe(root);
   document.addEventListener("visibilitychange", sync);
   reduced.addEventListener("change", sync);
-  if (target) {
-    root.querySelectorAll<HTMLElement>("[data-game]").forEach((e) => (e.hidden = false));
-  }
   document.fonts?.ready.then(resize);
 }

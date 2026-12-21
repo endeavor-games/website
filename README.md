@@ -34,6 +34,9 @@ screenshots:                    # opcional; lista de imagens na página do jogo
 colors:                         # opcional; cores da seção e da página do jogo
   bg: "#0A1630"
   fg: "#F4E9D2"
+  light:                        # opcional; as mesmas cores no tema claro
+    bg: "#DFE7F8"
+    fg: "#0A1630"
 cards:                          # opcional; cartas para escolher na home
   - src: ./carta.png
     alt: Descrição da carta

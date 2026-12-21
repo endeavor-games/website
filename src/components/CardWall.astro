@@ -30,12 +30,13 @@ const columns = Array.from({ length: COLS }, (_, c) =>
 
 <style>
   .wall {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 92svh;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
     overflow: hidden;
     pointer-events: none;
-    mask-image: linear-gradient(#000 25%, transparent 52%);
+    mask-image: linear-gradient(#000 34%, transparent 51%);
   }
   .tilt {
     display: flex;
@@ -81,11 +82,17 @@ const columns = Array.from({ length: COLS }, (_, c) =>
       opacity: 0.1;
     }
   }
-  /* Com a história ligada, o paredão acompanha a rolagem do bloco inteiro. */
-  .wall:global(.follow) {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    margin-bottom: -100svh;
+  @media (prefers-reduced-motion: no-preference) {
+    .tilt {
+      animation: drift 28s ease-in-out infinite alternate;
+    }
+  }
+  :global(.paused) .tilt {
+    animation-play-state: paused;
+  }
+  @keyframes drift {
+    to {
+      translate: -1vw -7vw;
+    }
   }
 </style>
