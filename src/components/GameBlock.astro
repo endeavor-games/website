@@ -119,7 +119,7 @@ const style = colorVars(data.colors, "--gbg", "--gfg") || "--gbg:var(--surface);
     top: 0;
   }
   /* Sem a história ligada, o paredão fica só atrás do título. */
-  .game > :global(.wall:not(.follow)) ~ .after {
+  .game:has(:global(.wall:not(.follow))) > .after {
     position: relative;
     background: var(--gbg);
   }

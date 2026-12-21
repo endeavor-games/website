@@ -14,7 +14,8 @@ const columns = Array.from({ length: COLS }, (_, c) =>
 );
 ---
 
-<div class="wall" data-wall aria-hidden="true">
+<div class="layer" aria-hidden="true">
+<div class="wall" data-wall>
   <div class="tilt">
     {
       columns.map((col, i) => (
@@ -27,15 +28,20 @@ const columns = Array.from({ length: COLS }, (_, c) =>
     }
   </div>
 </div>
+</div>
 
 <style>
+  /* Do tamanho do bloco: o paredão acompanha a tela só até o bloco acabar. */
+  .layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
   .wall {
     position: sticky;
     top: 0;
     height: 100svh;
-    margin-bottom: -100svh;
     overflow: hidden;
-    pointer-events: none;
     mask-image: linear-gradient(#000 34%, transparent 51%);
   }
   .tilt {
