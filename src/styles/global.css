@@ -1,0 +1,44 @@
+@import "tailwindcss";
+@import "@fontsource/archivo/400.css";
+@import "@fontsource/archivo/600.css";
+@import "@fontsource/archivo/800.css";
+
+:root[data-theme="dark"] {
+  --bg: #0B0A0F;
+  --surface: #1A1820;
+  --text: #EDEBF0;
+  --text-muted: color-mix(in srgb, var(--text) 70%, var(--bg));
+  --border: #23202A;
+  --accent: #6D28D9;
+  --on-accent: #FFFFFF;
+  --link: #A78BFA;
+}
+
+:root[data-theme="light"] {
+  --bg: #F5F5F7;
+  --surface: #FFFFFF;
+  --text: #1D1D1F;
+  --text-muted: color-mix(in srgb, var(--text) 70%, var(--bg));
+  --border: #D2D2D7;
+  --accent: #6D28D9;
+  --on-accent: #FFFFFF;
+  --link: #6D28D9;
+}
+
+@theme {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-link: var(--link);
+  --font-sans: "Archivo", system-ui, sans-serif;
+}
+
+body {
+  font-family: "Archivo", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
