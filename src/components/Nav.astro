@@ -1,0 +1,16 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import { withBase } from "../lib/paths";
+---
+
+<header class="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-6 py-6 sm:px-10">
+  <a href={withBase("/")} class="flex items-center gap-3 font-extrabold text-text no-underline">
+    <img src={withBase("/logo.svg")} alt="" width="32" height="32" />
+    <span>Endeavor</span>
+  </a>
+  <nav aria-label="Principal" class="flex items-center gap-5 sm:gap-8">
+    <a href={withBase("/#jogos")} class="text-link underline-offset-4 hover:underline">Jogos</a>
+    <a href={withBase("/sobre")} class="text-link underline-offset-4 hover:underline">Sobre</a>
+    <ThemeToggle />
+  </nav>
+</header>

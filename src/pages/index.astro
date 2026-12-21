@@ -1,14 +1,43 @@
 ---
-import "../styles/global.css";
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GameBlock from "../components/GameBlock.astro";
+import { sortGames } from "../lib/games";
+import { withBase } from "../lib/paths";
+
+const all = await getCollection("games");
+const games = sortGames(all.map((entry) => ({ entry, title: entry.data.title, order: entry.data.order }))).map(
+  (g) => g.entry,
+);
 ---
 
-<html lang="pt-BR" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
-    <title>Endeavor Games</title>
-  </head>
-  <body>
-    <h1>Endeavor Games</h1>
-  </body>
-</html>
+<BaseLayout
+  title="Endeavor Games"
+  description="Jogos fáceis de começar e difíceis de largar. Um estúdio de jogos simples e guiados."
+>
+  <section class="pt-16 pb-24 sm:pt-28 sm:pb-32">
+    <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
+      Jogos fáceis de começar e difíceis de largar.
+    </h1>
+    <p class="mt-6 max-w-xl text-xl text-muted">Um estúdio de jogos simples e guiados.</p>
+    <a
+      href={withBase("/#jogos")}
+      class="mt-10 inline-flex items-center rounded-full bg-accent px-7 py-3.5 font-semibold text-on-accent no-underline"
+    >
+      Ver os jogos
+    </a>
+  </section>
+
+  <section id="jogos" aria-labelledby="jogos-titulo" class="scroll-mt-8">
+    <h2 id="jogos-titulo" class="mb-10 text-3xl font-extrabold tracking-tight">Jogos</h2>
+    {games.map((game) => <GameBlock game={game} />)}
+  </section>
+
+  <section class="border-t border-border py-12 sm:py-16">
+    <h2 class="text-3xl font-extrabold tracking-tight">Quem faz</h2>
+    <p class="mt-4 max-w-xl text-lg text-muted">Conheça o estúdio e o jeito como fazemos jogos.</p>
+    <a href={withBase("/sobre")} class="mt-6 inline-block font-semibold text-link underline-offset-4 hover:underline">
+      Sobre a Endeavor
+    </a>
+  </section>
+</BaseLayout>
