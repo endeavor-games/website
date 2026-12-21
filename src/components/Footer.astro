@@ -1,8 +1,15 @@
 ---
+import { withBase } from "../lib/paths";
 ---
 
-<footer class="mx-auto mt-32 w-full max-w-5xl px-6 pb-12 sm:px-10">
-  <p class="border-t border-border pt-8 text-muted">
-    Endeavor Games · <a href="https://github.com/endeavor-games" class="text-link underline-offset-4 hover:underline">GitHub</a>
-  </p>
+<footer class="overflow-hidden bg-brand text-white">
+  <div class="wrap flex flex-wrap items-end justify-between gap-8 pt-16">
+    <p class="font-display max-w-[12ch] text-4xl sm:text-6xl">Aperte o play.</p>
+    <p class="flex gap-6 font-semibold">
+      <a href={withBase("/#jogos")} class="text-white underline underline-offset-4">Jogos</a>
+      <a href={withBase("/sobre")} class="text-white underline underline-offset-4">Sobre</a>
+      <a href="https://github.com/endeavor-games" class="text-white underline underline-offset-4">GitHub</a>
+    </p>
+  </div>
+  <p class="wrap pt-10 pb-8 text-sm text-white/80">Endeavor Games</p>
 </footer>

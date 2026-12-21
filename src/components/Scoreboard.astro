@@ -1,0 +1,63 @@
+---
+interface Props {
+  title: string;
+  home: number;
+  away: number;
+}
+const { title, home, away } = Astro.props;
+---
+
+<div data-plate data-home={home}>
+  <h3 class="sr-only">{title}</h3>
+  <p aria-hidden="true" class="font-display flex items-baseline gap-[0.18em] text-[clamp(5.5rem,24vw,20rem)] tabular-nums">
+    <span data-count class="inline-block min-w-[1.25em] text-right">{home}</span>
+    <span class="text-[0.4em]">a</span>
+    <span>{away}</span>
+  </p>
+  <div aria-hidden="true" class="mt-6 flex gap-[1%]">
+    {
+      Array.from({ length: home }, () => (
+        <svg viewBox="0 0 48 48" class="round w-full max-w-14">
+          <path d="M10 6 L42 24 L10 42 Z" stroke-width="5" stroke-linejoin="round" />
+        </svg>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .round path {
+    fill: currentColor;
+    stroke: currentColor;
+  }
+  .round:global(.off) path {
+    fill: transparent;
+  }
+</style>
+
+<script>
+  // O placar sobe rodada a rodada quando entra na tela.
+  for (const el of document.querySelectorAll<HTMLElement>("[data-plate]")) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) break;
+    const total = Number(el.dataset.home);
+    const count = el.querySelector<HTMLElement>("[data-count]")!;
+    const rounds = [...el.querySelectorAll(".round")];
+    const show = (n: number) => {
+      count.textContent = String(n);
+      rounds.forEach((r, i) => r.classList.toggle("off", i >= n));
+    };
+    show(0);
+    new IntersectionObserver(
+      ([e], io) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        let n = 0;
+        const id = setInterval(() => {
+          show(++n);
+          if (n >= total) clearInterval(id);
+        }, 130);
+      },
+      { threshold: 0.6 },
+    ).observe(el);
+  }
+</script>

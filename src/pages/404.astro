@@ -1,15 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
 import { withBase } from "../lib/paths";
 ---
 
 <BaseLayout title="Página não encontrada" description="Esta página não existe.">
-  <section class="pt-12 pb-16 sm:pt-20">
-    <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight [overflow-wrap:anywhere] sm:text-7xl">
-      Página não encontrada
-    </h1>
-    <p class="mt-6">
-      <a href={withBase("/")} class="font-semibold text-link underline-offset-4 hover:underline">Voltar para o início</a>
-    </p>
-  </section>
+  <Hero>
+    <h1 class="w-fit font-display text-[clamp(2.75rem,8vw,7rem)] [overflow-wrap:anywhere]">Página não encontrada</h1>
+    <a href={withBase("/")} class="btn mt-8 bg-white text-brand">Voltar para o início</a>
+  </Hero>
 </BaseLayout>

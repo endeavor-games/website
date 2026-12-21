@@ -1,0 +1,91 @@
+---
+import Nav from "./Nav.astro";
+
+interface Props {
+  /** Mostra o joguinho (só na home). */
+  game?: boolean;
+  /** Cores do jogo, nas páginas de jogo. */
+  colors?: { bg: string; fg: string };
+}
+const { game = false, colors } = Astro.props;
+const style = colors ? `--hbg:${colors.bg};--hfg:${colors.fg};--dot:${colors.fg}` : "--hbg:var(--brand);--hfg:#fff;--dot:#D07BFF";
+---
+
+<div data-field style={style} class:list={["hero relative isolate overflow-hidden", game && "flex min-h-[min(100svh,54rem)] flex-col"]}>
+  <canvas aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full"></canvas>
+  <Nav />
+  {
+    game ? (
+      <div class="wrap grid grow gap-10 pt-8 pb-10 sm:pt-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <div id="conteudo" class="self-center">
+          <slot />
+        </div>
+        <div data-game data-area hidden class="min-h-64" />
+      </div>
+      <button data-game data-target data-idle hidden type="button" aria-label="Play aceso" class="play-target">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M14 8 L40 24 L14 40 Z" stroke-width="6" stroke-linejoin="round" />
+        </svg>
+      </button>
+      <div class="wrap flex min-h-20 flex-wrap items-center justify-between gap-x-8 gap-y-2 pb-6">
+        <p data-game hidden class="flex items-baseline gap-4">
+          <span data-score class="font-display text-4xl tabular-nums" aria-hidden="true">0</span>
+          <span data-status role="status">Aperte o play amarelo.</span>
+        </p>
+        <button data-pause data-game hidden type="button" class="ml-auto cursor-pointer text-sm underline underline-offset-4">
+          Pausar o fundo
+        </button>
+      </div>
+    ) : (
+      <div id="conteudo" class="wrap pt-10 pb-16 sm:pt-16 sm:pb-24">
+        <slot />
+        <button data-pause type="button" hidden class="mt-10 cursor-pointer text-sm underline underline-offset-4">
+          Pausar o fundo
+        </button>
+      </div>
+    )
+  }
+</div>
+
+<script>
+  import "../scripts/field";
+</script>
+
+<style>
+  .hero {
+    background: var(--hbg);
+    color: var(--hfg);
+  }
+  .hero :global(:focus-visible) {
+    outline-color: var(--hfg);
+  }
+  .play-target {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6.5rem;
+    height: 6.5rem;
+    padding: 0.75rem;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .play-target[hidden] {
+    display: none;
+  }
+  .play-target path {
+    fill: var(--play);
+    stroke: var(--play);
+  }
+  .play-target:focus-visible {
+    outline: 3px solid var(--hfg);
+    border-radius: 1rem;
+  }
+  .play-target[data-idle] svg {
+    animation: chamar 1.6s ease-in-out infinite;
+  }
+  @keyframes chamar {
+    50% {
+      transform: scale(1.14);
+    }
+  }
+</style>

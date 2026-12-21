@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
 import GameBlock from "../components/GameBlock.astro";
 import { sortGames } from "../lib/games";
 import { withBase } from "../lib/paths";
@@ -15,29 +16,24 @@ const games = sortGames(all.map((entry) => ({ entry, title: entry.data.title, or
   title="Endeavor Games"
   description="Jogos fáceis de começar e difíceis de largar. Um estúdio de jogos simples e guiados."
 >
-  <section class="pt-12 pb-16 sm:pt-20 sm:pb-20">
-    <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
+  <Hero game>
+    <h1 class="font-display max-w-[13ch] text-[clamp(2.6rem,6.6vw,5.75rem)]">
       Jogos fáceis de começar e difíceis de largar.
     </h1>
-    <p class="mt-6 max-w-xl text-xl text-muted">Um estúdio de jogos simples e guiados.</p>
-    <a
-      href={withBase("/#jogos")}
-      class="mt-10 inline-flex items-center rounded-full bg-accent px-7 py-3.5 font-semibold text-on-accent no-underline"
-    >
-      Ver os jogos
-    </a>
-  </section>
+    <p class="mt-6 text-xl sm:text-2xl">Um estúdio de jogos simples e guiados.</p>
+    <a href={withBase("/#jogos")} class="btn mt-8 bg-white text-brand">Ver os jogos</a>
+  </Hero>
 
-  <section id="jogos" aria-labelledby="jogos-titulo" class="scroll-mt-8">
-    <h2 id="jogos-titulo" class="mb-10 text-3xl font-extrabold tracking-tight">Jogos</h2>
+  <section id="jogos" aria-labelledby="jogos-titulo">
+    <h2 id="jogos-titulo" class="sr-only">Jogos</h2>
     {games.map((game) => <GameBlock game={game} />)}
   </section>
 
-  <section class="border-t border-border py-12 sm:py-16">
-    <h2 class="text-3xl font-extrabold tracking-tight">Quem faz</h2>
-    <p class="mt-4 max-w-xl text-lg text-muted">Conheça o estúdio e o jeito como fazemos jogos.</p>
-    <a href={withBase("/sobre")} class="mt-6 inline-block font-semibold text-link underline-offset-4 hover:underline">
-      Sobre a Endeavor
-    </a>
+  <section class="wrap py-20 sm:py-32">
+    <h2 class="font-display max-w-[18ch] text-4xl sm:text-6xl">O próprio jogo mostra o que fazer.</h2>
+    <p class="mt-6 max-w-xl text-xl text-muted">
+      Nada de manual. É assim que a gente faz jogos na Endeavor: você aperta o play e o resto o jogo ensina.
+    </p>
+    <a href={withBase("/sobre")} class="btn mt-8 bg-accent text-on-accent">Sobre a Endeavor</a>
   </section>
 </BaseLayout>

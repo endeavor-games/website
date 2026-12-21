@@ -31,6 +31,13 @@ screenshots:                    # opcional; lista de imagens na página do jogo
     alt: Descrição da imagem    # alt, title e text são obrigatórios em cada item
     title: Título da tela
     text: Uma ou duas frases sobre ela
+colors:                         # opcional; cores da seção e da página do jogo
+  bg: "#0A1630"
+  fg: "#F4E9D2"
+cards:                          # opcional; cartas para escolher na home
+  - src: ./carta.png
+    alt: Descrição da carta
+    pick: Frase que aparece ao escolher
 notice: Aviso curto             # opcional; texto discreto no fim da página do jogo
 order: 3
 ---

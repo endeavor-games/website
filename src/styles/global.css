@@ -1,27 +1,32 @@
 @import "tailwindcss";
-@import "@fontsource/archivo/400.css";
-@import "@fontsource/archivo/600.css";
-@import "@fontsource/archivo/800.css";
+@import "@fontsource-variable/archivo/wdth.css";
+
+:root {
+  /* Iguais nos dois temas: o roxo da logo e o amarelo do play. */
+  --brand: #5B0090;
+  --play: #FFC93C;
+  --ink: #1E0F30;
+}
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0B0A0F;
-  --surface: #1A1820;
-  --text: #EDEBF0;
+  --bg: #160A26;
+  --surface: #24133B;
+  --text: #F3EEFA;
   --text-muted: color-mix(in srgb, var(--text) 70%, var(--bg));
-  --border: #23202A;
+  --border: #3D2559;
   --accent: #6D28D9;
   --on-accent: #FFFFFF;
-  --link: #A78BFA;
+  --link: #C9A2FF;
 }
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: #F5F5F7;
+  --bg: #F7F2FD;
   --surface: #FFFFFF;
-  --text: #1D1D1F;
+  --text: #1E0F30;
   --text-muted: color-mix(in srgb, var(--text) 70%, var(--bg));
-  --border: #D2D2D7;
+  --border: #DCCBEF;
   --accent: #6D28D9;
   --on-accent: #FFFFFF;
   --link: #6D28D9;
@@ -36,11 +41,42 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-link: var(--link);
-  --font-sans: "Archivo", system-ui, sans-serif;
+  --color-brand: var(--brand);
+  --color-play: var(--play);
+  --color-ink: var(--ink);
+  --font-sans: "Archivo Variable", system-ui, sans-serif;
 }
 
 body {
-  font-family: "Archivo", system-ui, sans-serif;
+  font-family: "Archivo Variable", system-ui, sans-serif;
   background: var(--bg);
   color: var(--text);
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  }
+  /* Archivo na largura máxima: a voz dos títulos. */
+  .font-display {
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.875rem 1.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s;
+  }
+  .btn:active {
+    transform: scale(0.96);
+  }
 }

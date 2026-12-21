@@ -8,8 +8,8 @@ const imgs = (html: string) => (html.match(/<img[^>]*>/g) ?? []).filter((t) => !
 
 describe("imagens dos jogos", () => {
   it("a home mostra a capa do FF15 e o painel tipográfico do 13 a 0", () => {
-    expect(imgs(home)).toHaveLength(1);
-    expect(home).toMatch(/data-plate[^>]*>\s*13 a 0/);
+    expect(imgs(home)).toHaveLength(6);
+    expect(home).toMatch(/data-plate[^>]*>\s*<h3[^>]*>13 a 0/);
   });
   it("a página do FF15 mostra a capa e três telas com título", () => {
     expect(imgs(ff15)).toHaveLength(4);

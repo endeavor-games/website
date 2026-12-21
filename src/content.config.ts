@@ -2,6 +2,8 @@ import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
+const hex = z.string().regex(/^#[0-9a-f]{6}$/i);
+
 const games = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/games" }),
   schema: ({ image }) =>
@@ -15,6 +17,10 @@ const games = defineCollection({
         cover: image().optional(),
         coverAlt: z.string().optional(),
         screenshots: z.array(z.object({ src: image(), alt: z.string(), title: z.string(), text: z.string() })).optional(),
+        /** Cores da seção do jogo na home. */
+        colors: z.object({ bg: hex, fg: hex }).optional(),
+        /** Cartas para experimentar na home. */
+        cards: z.array(z.object({ src: image(), alt: z.string(), pick: z.string() })).optional(),
         notice: z.string().optional(),
         order: z.number(),
       })

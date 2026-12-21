@@ -106,8 +106,8 @@ describe("todas as páginas", () => {
 describe("home: nomes acessíveis", () => {
   const html = read("dist/index.html");
   it("Conhecer e Código com nome do jogo para leitor de tela", () => {
-    expect(html).toMatch(/Conhecer<span class="sr-only"> FF15<\/span>/);
-    expect(html).toMatch(/Código<span class="sr-only"> FF15<\/span>/);
-    expect(html).toMatch(/Conhecer<span class="sr-only"> 13 a 0<\/span>/);
+    expect(html).toMatch(/Conhecer<span class="sr-only"[^>]*> FF15<\/span>/);
+    expect(html).toMatch(/Código<span class="sr-only"[^>]*> FF15<\/span>/);
+    expect(html).toMatch(/Conhecer<span class="sr-only"[^>]*> 13 a 0<\/span>/);
   });
 });
