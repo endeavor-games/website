@@ -36,7 +36,7 @@ function start(root: HTMLElement, canvas: HTMLCanvasElement, ctx: CanvasRenderin
     h = r.height;
     gap = w < 640 ? 34 : 46;
     const dpr = Math.min(devicePixelRatio || 1, 2);
-    quiet = [...root.querySelectorAll("h1, p, [data-pause], nav")].map((e) => {
+    quiet = [...root.querySelectorAll("h1, p, [data-pause], nav, header > a")].map((e) => {
       const q = e.getBoundingClientRect();
       return { l: q.left - r.left - 18, t: q.top - r.top - 14, r: q.right - r.left + 18, b: q.bottom - r.top + 14 };
     });

@@ -31,7 +31,7 @@ describe("página do FF15", () => {
   it("não lista a si mesmo em Outros jogos", () => {
     const i = html.indexOf("Outros jogos");
     expect(i).toBeGreaterThan(-1);
-    expect(html.slice(i)).not.toContain('href="/website/jogos/ff15"');
+    expect(html.slice(i, html.indexOf("</section>", i))).not.toContain('href="/website/jogos/ff15"');
   });
   it("Jogar conforme playUrl, senão aviso de versão online em breve", () => {
     const ff = front("ff15");
@@ -64,7 +64,7 @@ describe("página do 13 a 0", () => {
   it("Outros jogos linka o FF15 e não a si mesmo", () => {
     const i = html.indexOf("Outros jogos");
     expect(i).toBeGreaterThan(-1);
-    const rest = html.slice(i);
+    const rest = html.slice(i, html.indexOf("</section>", i));
     expect(rest).toContain('href="/website/jogos/ff15"');
     expect(rest).not.toContain('href="/website/jogos/13-a-0"');
   });
@@ -80,7 +80,7 @@ describe("sobre", () => {
   it("título, frase da marca, links", () => {
     expect(html).toMatch(/<title>[^<]*Sobre[^<]*<\/title>/);
     expect(html).toContain("Jogos fáceis de começar e difíceis de largar.");
-    expect(html).toContain("O código do FF15 está público no GitHub.");
+    expect(html.replace(/<[^>]+>/g, "").replace(/\s+/g, " ")).toContain("O código do FF15 está público no GitHub.");
     expect(html).toContain("A gente gosta de jogos");
     expect(html).toContain('href="/website/#jogos"');
     expect(html).toContain('href="/website/jogos/ff15"');

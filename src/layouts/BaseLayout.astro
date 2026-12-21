@@ -50,9 +50,9 @@ const fullTitle = title === "Endeavor Games" ? title : `${title} · Endeavor Gam
     <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href={withBase("/logo.svg")} />
   </head>
-  <body class="min-h-screen bg-bg text-text antialiased">
+  <body class="flex min-h-screen flex-col bg-bg text-text antialiased">
     <a href="#conteudo" class="skip">Pular para o conteúdo</a>
-    <main>
+    <main class="grow">
       <slot />
     </main>
     <Footer />

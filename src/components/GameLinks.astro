@@ -1,0 +1,46 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { gameActions } from "../lib/games";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  games: CollectionEntry<"games">[];
+}
+const { games } = Astro.props;
+---
+
+<ul class="mt-8 grid gap-4">
+  {
+    games.map((g) => (
+      <li>
+        <a
+          href={withBase(gameActions({ slug: g.id, ...g.data }).learn)}
+          class="row"
+          style={g.data.colors && `--gbg:${g.data.colors.bg};--gfg:${g.data.colors.fg}`}
+        >
+          <span class="font-display text-5xl sm:text-7xl">{g.data.title}</span>
+          <span class="text-lg font-semibold sm:text-xl">{g.data.tagline}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border-radius: 1.5rem;
+    background: var(--gbg, var(--surface));
+    color: var(--gfg, var(--text));
+    text-decoration: none;
+    transition: transform 0.25s;
+  }
+  .row:hover {
+    transform: translateX(0.75rem);
+  }
+</style>

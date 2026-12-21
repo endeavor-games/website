@@ -11,35 +11,32 @@ const { game = false, colors } = Astro.props;
 const style = colors ? `--hbg:${colors.bg};--hfg:${colors.fg};--dot:${colors.fg}` : "--hbg:var(--brand);--hfg:#fff;--dot:#D07BFF";
 ---
 
-<div data-field style={style} class:list={["hero relative isolate overflow-hidden", game && "flex min-h-[min(100svh,54rem)] flex-col"]}>
+<div data-field style={style} class:list={["hero relative isolate overflow-hidden", game && "flex min-h-[min(100svh,66rem)] flex-col"]}>
   <canvas aria-hidden="true" class="absolute inset-0 -z-10 h-full w-full"></canvas>
   <Nav />
   {
     game ? (
-      <div class="wrap grid grow gap-10 pt-8 pb-10 sm:pt-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div class="wrap grid grow gap-10 pt-8 pb-10 sm:pt-14 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
         <div id="conteudo" class="self-center">
           <slot />
         </div>
-        <div data-game data-area hidden class="min-h-64" />
+        <div data-game data-area hidden class="grid min-h-64 place-items-center"><span data-score aria-hidden="true" class="score font-display tabular-nums" /></div>
       </div>
-      <button data-game data-target data-idle hidden type="button" aria-label="Play aceso" class="play-target">
+      <button data-game id="play" data-target data-idle hidden type="button" aria-label="Play aceso" class="play-target">
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <path d="M14 8 L40 24 L14 40 Z" stroke-width="6" stroke-linejoin="round" />
         </svg>
       </button>
       <div class="wrap flex min-h-20 flex-wrap items-center justify-between gap-x-8 gap-y-2 pb-6">
-        <p data-game hidden class="flex items-baseline gap-4">
-          <span data-score class="font-display text-4xl tabular-nums" aria-hidden="true">0</span>
-          <span data-status role="status">Aperte o play amarelo.</span>
-        </p>
-        <button data-pause data-game hidden type="button" class="ml-auto cursor-pointer text-sm underline underline-offset-4">
+        <p data-game data-status hidden role="status" class="text-lg font-semibold sm:text-xl">Aperte o play amarelo.</p>
+        <button data-pause data-game hidden type="button" class="ml-auto cursor-pointer py-1 text-sm underline underline-offset-4">
           Pausar o fundo
         </button>
       </div>
     ) : (
       <div id="conteudo" class="wrap pt-10 pb-16 sm:pt-16 sm:pb-24">
         <slot />
-        <button data-pause type="button" hidden class="mt-10 cursor-pointer text-sm underline underline-offset-4">
+        <button data-pause type="button" hidden class="mt-10 block cursor-pointer py-1 text-sm underline underline-offset-4">
           Pausar o fundo
         </button>
       </div>
@@ -59,7 +56,12 @@ const style = colors ? `--hbg:${colors.bg};--hfg:${colors.fg};--dot:${colors.fg}
   .hero :global(:focus-visible) {
     outline-color: var(--hfg);
   }
+  .score {
+    font-size: clamp(9rem, 22vw, 20rem);
+    opacity: 0.28;
+  }
   .play-target {
+    scroll-margin-top: 100vh;
     position: absolute;
     top: 0;
     left: 0;

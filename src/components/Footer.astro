@@ -1,15 +1,65 @@
 ---
+import { getCollection } from "astro:content";
+import { sortGames } from "../lib/games";
 import { withBase } from "../lib/paths";
+
+const games = sortGames(
+  (await getCollection("games")).map((e) => ({ id: e.id, title: e.data.title, order: e.data.order })),
+);
+const link = "inline-block py-1 text-white underline-offset-4 hover:underline";
 ---
 
 <footer class="overflow-hidden bg-brand text-white">
-  <div class="wrap flex flex-wrap items-end justify-between gap-8 pt-16">
-    <p class="font-display max-w-[12ch] text-4xl sm:text-6xl">Aperte o play.</p>
-    <p class="flex gap-6 font-semibold">
-      <a href={withBase("/#jogos")} class="text-white underline underline-offset-4">Jogos</a>
-      <a href={withBase("/sobre")} class="text-white underline underline-offset-4">Sobre</a>
-      <a href="https://github.com/endeavor-games" class="text-white underline underline-offset-4">GitHub</a>
-    </p>
+  <div class="wrap grid gap-14 pt-16 sm:pt-24 md:grid-cols-[1fr_auto]">
+    <a href={withBase("/#play")} class="play-again flex w-fit items-center gap-5 text-white no-underline sm:gap-8">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="w-16 shrink-0 sm:w-28">
+        <path d="M12 7 L41 24 L12 41 Z" stroke-width="6" stroke-linejoin="round"></path>
+      </svg>
+      <span class="font-display max-w-[8ch] text-4xl sm:text-6xl">Aperte o play.</span>
+    </a>
+    <nav aria-label="Rodapé" class="flex gap-16 text-lg">
+      <div>
+        <p class="mb-2 font-bold">Jogos</p>
+        <ul>
+          {games.map((g) => <li><a href={withBase(`/jogos/${g.id}`)} class={link}>{g.title}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="mb-2 font-bold">Estúdio</p>
+        <ul>
+          <li><a href={withBase("/sobre")} class={link}>Sobre</a></li>
+          <li><a href="https://github.com/endeavor-games" class={link}>GitHub</a></li>
+        </ul>
+      </div>
+    </nav>
   </div>
-  <p class="wrap pt-10 pb-8 text-sm text-white/80">Endeavor Games</p>
+  <p class="wrap mt-16 text-sm text-white/80">
+    <span class="block max-w-2xl">
+      League of Legends e Valorant são marcas da Riot Games. Counter-Strike é marca da Valve. A Endeavor Games não tem
+      ligação com nenhuma das duas.
+    </span>
+  </p>
+  <p aria-hidden="true" class="wordmark font-display">Endeavor</p>
 </footer>
+
+<style>
+  .play-again path {
+    fill: var(--play);
+    stroke: var(--play);
+  }
+  .play-again svg {
+    transition: transform 0.3s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+  .play-again:hover svg {
+    transform: scale(1.12);
+  }
+  .wordmark {
+    margin-top: 2.5rem;
+    margin-bottom: -0.13em;
+    text-align: center;
+    font-size: 15.6vw;
+    line-height: 0.8;
+    white-space: nowrap;
+    color: #7a1bb5;
+  }
+</style>

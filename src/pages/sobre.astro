@@ -2,8 +2,8 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
-import { gameActions, sortGames } from "../lib/games";
-import { withBase } from "../lib/paths";
+import GameLinks from "../components/GameLinks.astro";
+import { sortGames } from "../lib/games";
 
 const games = sortGames(
   (await getCollection("games")).map((entry) => ({ entry, title: entry.data.title, order: entry.data.order })),
@@ -30,39 +30,15 @@ const games = sortGames(
         tanto quanto do resto, para que ninguém desista antes de se divertir.
       </p>
       <p>
-        O código do FF15 está público no GitHub. Se bateu a curiosidade, é só dar uma olhada.
+        O código do FF15 está público no <a href="https://github.com/endeavor-games/ff15" class="text-link underline underline-offset-4">GitHub</a>. Se bateu a curiosidade, é só dar uma olhada.
       </p>
     </div>
   </section>
 
-  <section aria-labelledby="jogos-sobre" class="border-t border-border py-12 sm:py-16">
+  <section aria-labelledby="jogos-sobre" class="pb-20 sm:pb-32">
     <h2 id="jogos-sobre" class="font-display text-3xl sm:text-5xl">Nossos jogos</h2>
-    <ul class="mt-6 space-y-4">
-      {
-        games.map((g) => (
-          <li>
-            <a
-              href={withBase(gameActions({ slug: g.id, ...g.data }).learn)}
-              class="text-xl font-extrabold text-link underline-offset-4 hover:underline"
-            >
-              {g.data.title}
-            </a>
-            <span class="text-muted"> · {g.data.tagline}</span>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="mt-8">
-      <a href={withBase("/#jogos")} class="font-semibold text-link underline-offset-4 hover:underline">
-        Ver todos os jogos
-      </a>
-    </p>
+    <GameLinks games={games} />
   </section>
 
-  <p class="border-t border-border py-10">
-    <a href="https://github.com/endeavor-games" class="font-semibold text-link underline-offset-4 hover:underline">
-      Endeavor Games no GitHub
-    </a>
-  </p>
   </div>
 </BaseLayout>
