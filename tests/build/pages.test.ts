@@ -44,6 +44,11 @@ describe("página do 13 a 0", () => {
     expect(html).toContain("em breve");
     expect(html).not.toContain("Jogar");
   });
+  it("Outros jogos linka o FF15 e não a si mesmo", () => {
+    const rest = html.slice(html.indexOf("Outros jogos"));
+    expect(rest).toContain('href="/website/jogos/ff15"');
+    expect(rest).not.toContain('href="/website/jogos/13-a-0"');
+  });
   it("copy sem data", () => {
     expect(html).toContain("13 a 0 é o equivalente do FF15 para CS e Valorant. Ainda está em desenvolvimento.");
   });
