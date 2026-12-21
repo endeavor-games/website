@@ -10,11 +10,17 @@ const base = {
 };
 
 describe("gameActions", () => {
-  it("sem playUrl: só learn e repo", () => {
+  it("sem playUrl: só learn, repo e playSoon", () => {
     expect(gameActions(base)).toEqual({
+      playSoon: true,
       learn: "/jogos/ff15",
       repo: "https://github.com/endeavor-games/ff15",
     });
+  });
+  it("online sem playUrl: playSoon", () => {
+    expect(gameActions({ ...base, status: "online" }).playSoon).toBe(true);
+    expect(gameActions({ ...base, status: "online", playUrl: "https://x.test" }).playSoon).toBeUndefined();
+    expect(gameActions({ ...base, status: "em-breve" }).playSoon).toBeUndefined();
   });
   it("com playUrl e online: play", () => {
     expect(gameActions({ ...base, playUrl: "https://x.test" }).play).toBe("https://x.test");

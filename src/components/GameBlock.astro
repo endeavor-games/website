@@ -38,6 +38,7 @@ const actions = gameActions({ slug: game.id, ...data });
         </a>
       )
     }
+    {actions.playSoon && <span class="text-muted">Versão online em breve.</span>}
     <a href={withBase(actions.learn)} class="font-semibold text-link underline-offset-4 hover:underline">Conhecer<span class="sr-only"> {data.title}</span></a>
     {
       actions.repo && (

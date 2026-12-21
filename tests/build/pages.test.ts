@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { front, jogarLink, SOON } from "./front";
 
 const read = (p: string) => readFileSync(p, "utf8");
 
@@ -28,8 +29,23 @@ describe("página do FF15", () => {
     expect(html).toContain('href="/website/jogos/13-a-0"');
   });
   it("não lista a si mesmo em Outros jogos", () => {
-    const rest = html.slice(html.indexOf("Outros jogos"));
-    expect(rest).not.toContain('href="/website/jogos/ff15"');
+    const i = html.indexOf("Outros jogos");
+    expect(i).toBeGreaterThan(-1);
+    expect(html.slice(i)).not.toContain('href="/website/jogos/ff15"');
+  });
+  it("Jogar conforme playUrl, senão aviso de versão online em breve", () => {
+    const ff = front("ff15");
+    if (ff.playUrl) {
+      expect(html).toContain(`href="${ff.playUrl}"`);
+      expect(html).toMatch(jogarLink);
+    } else {
+      expect(html).not.toMatch(jogarLink);
+      expect(html).toContain(SOON);
+    }
+  });
+  it("aviso de marca e não endosso", () => {
+    expect(html).toContain("FF15 não é endossado pela Riot Games");
+    expect(html).toContain("marcas registradas da Riot Games, Inc.");
   });
   it("sem img vazia", () => {
     expect(html).not.toMatch(/<img[^>]*src=""/);
@@ -42,10 +58,13 @@ describe("página do 13 a 0", () => {
   const html = existsSync(f) ? read(f) : "";
   it("em breve, sem Jogar", () => {
     expect(html).toContain("em breve");
-    expect(html).not.toContain("Jogar");
+    expect(html).not.toMatch(jogarLink);
+    expect(html).not.toContain(SOON);
   });
   it("Outros jogos linka o FF15 e não a si mesmo", () => {
-    const rest = html.slice(html.indexOf("Outros jogos"));
+    const i = html.indexOf("Outros jogos");
+    expect(i).toBeGreaterThan(-1);
+    const rest = html.slice(i);
     expect(rest).toContain('href="/website/jogos/ff15"');
     expect(rest).not.toContain('href="/website/jogos/13-a-0"');
   });
@@ -61,10 +80,20 @@ describe("sobre", () => {
   it("título, frase da marca, links", () => {
     expect(html).toMatch(/<title>[^<]*Sobre[^<]*<\/title>/);
     expect(html).toContain("Jogos fáceis de começar e difíceis de largar.");
+    expect(html).toContain("O código do FF15 está público no GitHub.");
+    expect(html).toContain("A gente gosta de jogos");
     expect(html).toContain('href="/website/#jogos"');
     expect(html).toContain('href="/website/jogos/ff15"');
     expect(html).toContain('href="/website/jogos/13-a-0"');
     expect(html).toContain('href="https://github.com/endeavor-games"');
+  });
+});
+
+describe("404", () => {
+  const html = read("dist/404.html");
+  it("título, link para a home", () => {
+    expect(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1]).toContain("Página não encontrada");
+    expect(html).toMatch(/<a href="\/website\/"[^>]*>[^<]*Voltar/);
   });
 });
 

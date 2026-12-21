@@ -1,5 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { existsSync } from "node:fs";
+import { front, jogarLink, SOON } from "./front";
 
 const html = readFileSync("dist/index.html", "utf8");
 
@@ -33,9 +35,35 @@ describe("home", () => {
     expect(html).toContain('href="/website/sobre"');
   });
 
-  it("sem Jogar (FF15 sem playUrl) e com em breve visível", () => {
-    expect(html).not.toContain("Jogar");
+  it("Jogar do FF15 conforme playUrl; 13 a 0 sem Jogar; em breve visível", () => {
+    const ff = front("ff15");
+    if (ff.playUrl) {
+      expect(html).toContain(`href="${ff.playUrl}"`);
+      expect(html).toMatch(jogarLink);
+      expect(html).not.toContain(SOON);
+    } else {
+      expect(html).not.toMatch(jogarLink);
+      expect(html).toContain(SOON);
+    }
     expect(html).toContain("em breve");
+  });
+
+  it("Open Graph, canonical e imagem absoluta existente", () => {
+    const img = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    expect(img).toBe("https://endeavor-games.github.io/website/logo-512.png");
+    expect(existsSync("dist/logo-512.png")).toBe(true);
+    expect(html).toContain('<meta property="og:title"');
+    expect(html).toContain('<meta property="og:description"');
+    expect(html).toContain('<meta property="og:type" content="website"');
+    expect(html).toContain('<meta property="og:locale" content="pt_BR"');
+    expect(html).toContain('<meta property="og:url" content="https://endeavor-games.github.io/website/"');
+    expect(html).toContain('<meta property="og:image:alt" content="Endeavor Games"');
+    expect(html).toContain('<meta name="twitter:card" content="summary"');
+    expect(html).toContain('<link rel="canonical" href="https://endeavor-games.github.io/website/"');
+  });
+
+  it("toggle some sem JavaScript", () => {
+    expect(html).toMatch(/<noscript><style>[^<]*#theme-toggle\s*\{\s*display:\s*none/);
   });
 
   it("link para o repo do FF15", () => {

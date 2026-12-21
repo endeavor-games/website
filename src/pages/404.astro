@@ -1,0 +1,15 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../lib/paths";
+---
+
+<BaseLayout title="Página não encontrada" description="Esta página não existe.">
+  <section class="pt-12 pb-16 sm:pt-20">
+    <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight [overflow-wrap:anywhere] sm:text-7xl">
+      Página não encontrada
+    </h1>
+    <p class="mt-6">
+      <a href={withBase("/")} class="font-semibold text-link underline-offset-4 hover:underline">Voltar para o início</a>
+    </p>
+  </section>
+</BaseLayout>

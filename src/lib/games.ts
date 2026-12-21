@@ -11,11 +11,14 @@ export function sortGames<T extends { order: number; title: string }>(games: T[]
   return [...games].sort((a, b) => a.order - b.order || a.title.localeCompare(b.title, "pt-BR"));
 }
 
-export function gameActions(g: GameData): { play?: string; learn: string; repo?: string } {
-  const actions: { play?: string; learn: string; repo?: string } = {
+export function gameActions(g: GameData): { play?: string; playSoon?: boolean; learn: string; repo?: string } {
+  const actions: { play?: string; playSoon?: boolean; learn: string; repo?: string } = {
     learn: "/jogos/" + g.slug,
   };
-  if (g.playUrl && g.status === "online") actions.play = g.playUrl;
+  if (g.status === "online") {
+    if (g.playUrl) actions.play = g.playUrl;
+    else actions.playSoon = true;
+  }
   if (g.repoUrl) actions.repo = g.repoUrl;
   return actions;
 }

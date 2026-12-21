@@ -9,6 +9,8 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(withBase("/logo-512.png"), Astro.site).href;
 const fullTitle = title === "Endeavor Games" ? title : `${title} · Endeavor Games`;
 ---
 
@@ -33,10 +35,20 @@ const fullTitle = title === "Endeavor Games" ? title : `${title} · Endeavor Gam
         document.documentElement.setAttribute("data-theme", theme);
       })();
     </script>
+    <noscript><style>#theme-toggle { display: none; }</style></noscript>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:alt" content="Endeavor Games" />
+    <meta name="twitter:card" content="summary" />
     <link rel="icon" type="image/svg+xml" href={withBase("/logo.svg")} />
   </head>
   <body class="min-h-screen bg-bg text-text antialiased">

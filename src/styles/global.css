@@ -4,6 +4,7 @@
 @import "@fontsource/archivo/800.css";
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0B0A0F;
   --surface: #1A1820;
   --text: #EDEBF0;
@@ -15,6 +16,7 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --bg: #F5F5F7;
   --surface: #FFFFFF;
   --text: #1D1D1F;

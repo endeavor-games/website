@@ -8,6 +8,8 @@ Publicado em https://endeavor-games.github.io/website/
 ```
 npm install
 npm run dev
+npm test             # testes unitários
+npm run check        # astro check (tipos)
 npm run test:build   # build + testes das páginas geradas
 ```
 
@@ -23,7 +25,11 @@ status: online        # online | em-breve
 playUrl: https://...  # opcional; o botão Jogar só aparece com ele
 repoUrl: https://...  # opcional
 cover: ./capa.png     # opcional
-coverAlt: Descrição da imagem   # opcional (use junto com cover)
+coverAlt: Descrição da imagem   # obrigatório quando há cover
+screenshots:                    # opcional; lista de imagens na página do jogo
+  - src: ./print.png
+    alt: Descrição da imagem    # obrigatório em cada item
+notice: Aviso curto             # opcional; texto discreto no fim da página do jogo
 order: 3
 ---
 ```

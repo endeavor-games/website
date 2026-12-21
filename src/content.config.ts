@@ -15,6 +15,7 @@ const games = defineCollection({
         cover: image().optional(),
         coverAlt: z.string().optional(),
         screenshots: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+        notice: z.string().optional(),
         order: z.number(),
       })
       .refine((d) => !d.cover || (d.coverAlt && d.coverAlt.length > 0), {
