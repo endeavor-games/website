@@ -3,7 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import { Image } from "astro:assets";
 import { gameActions } from "../lib/games";
 import { withBase } from "../lib/paths";
-import CardPick from "./CardPick.astro";
+import GameStory from "./GameStory.astro";
 import Scoreboard from "./Scoreboard.astro";
 
 interface Props {
@@ -13,10 +13,16 @@ const { game } = Astro.props;
 const { data } = game;
 const actions = gameActions({ slug: game.id, ...data });
 const score = data.title.match(/^(\d+) a (\d+)$/);
+/** Com cartas e capa, a home conta o jogo pela rolagem; senão, mostra só a capa. */
+const story = data.cards &&
+  data.cover && [
+    { src: data.cover, alt: data.coverAlt!, title: data.coverTitle ?? data.title, text: data.coverText ?? data.tagline },
+    ...(data.screenshots ?? []),
+  ];
 const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
 ---
 
-<article class="game overflow-hidden" style={`--gbg:${colors.bg};--gfg:${colors.fg}`}>
+<article class="game overflow-x-clip" style={`--gbg:${colors.bg};--gfg:${colors.fg}`}>
   <div class="wrap pt-16 sm:pt-24">
     {
       score ? (
@@ -47,9 +53,9 @@ const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
         }
       </div>
     </div>
-    {data.cards && <CardPick cards={data.cards} />}
+    {!story && !data.cover && <div class="pb-16 sm:pb-24" />}
     {
-      data.cover ? (
+      !story && data.cover && (
         <a href={withBase(actions.learn)} class="mt-16 block sm:mt-24">
           <Image
             src={data.cover}
@@ -59,11 +65,21 @@ const colors = data.colors ?? { bg: "var(--surface)", fg: "var(--text)" };
             sizes="(min-width: 1216px) 1120px, (min-width: 640px) 100vw, 150vw"
           />
         </a>
-      ) : (
-        <div class="pb-16 sm:pb-24" />
       )
     }
   </div>
+  {
+    story && (
+      <>
+        <GameStory cards={data.cards!} screens={story} />
+        <div class="wrap pt-10 pb-20 text-center sm:pb-28">
+          <a href={withBase(actions.learn)} class="btn game-main">
+            Ver tudo sobre {data.title}
+          </a>
+        </div>
+      </>
+    )
+  }
 </article>
 
 <style>

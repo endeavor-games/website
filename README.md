@@ -38,6 +38,8 @@ cards:                          # opcional; cartas para escolher na home
   - src: ./carta.png
     alt: Descrição da carta
     pick: Frase que aparece ao escolher
+coverTitle: Título da capa     # opcional; legenda da capa na sequência de telas da home
+coverText: Texto da capa       # opcional
 notice: Aviso curto             # opcional; texto discreto no fim da página do jogo
 order: 3
 ---

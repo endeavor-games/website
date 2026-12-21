@@ -16,6 +16,9 @@ const games = defineCollection({
         repoUrl: z.url().optional(),
         cover: image().optional(),
         coverAlt: z.string().optional(),
+        /** Legenda da capa na sequência de telas da home. */
+        coverTitle: z.string().optional(),
+        coverText: z.string().optional(),
         screenshots: z.array(z.object({ src: image(), alt: z.string(), title: z.string(), text: z.string() })).optional(),
         /** Cores da seção do jogo na home. */
         colors: z.object({ bg: hex, fg: hex }).optional(),

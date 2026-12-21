@@ -7,8 +7,8 @@ const treze = readFileSync("dist/jogos/13-a-0/index.html", "utf8");
 const imgs = (html: string) => (html.match(/<img[^>]*>/g) ?? []).filter((t) => !t.includes("logo.svg"));
 
 describe("imagens dos jogos", () => {
-  it("a home mostra a capa do FF15 e o painel tipográfico do 13 a 0", () => {
-    expect(imgs(home)).toHaveLength(6);
+  it("a home mostra as cartas e as telas do FF15 e o painel tipográfico do 13 a 0", () => {
+    expect(imgs(home)).toHaveLength(9);
     expect(home).toMatch(/data-plate[^>]*>\s*<h3[^>]*>13 a 0/);
   });
   it("a página do FF15 mostra a capa e três telas com título", () => {
