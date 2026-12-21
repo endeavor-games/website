@@ -98,6 +98,10 @@ describe("404", () => {
 });
 
 describe("todas as páginas", () => {
+  it("nenhum href só com #, que a rolagem suave não anima", () => {
+    for (const p of allHtml("dist")) expect(read(p), p).not.toContain('href="#"');
+  });
+
   it("nenhum href igual a #jogos", () => {
     for (const p of allHtml("dist")) expect(read(p), p).not.toContain('href="#jogos"');
   });

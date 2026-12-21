@@ -266,9 +266,16 @@ const mid = (cards.length - 1) / 2;
     scale: calc(1 - var(--out, 0) * 0.8);
     opacity: calc(2 - var(--out, 0) * 2);
   }
+  /* Desfoque em degraus: cada valor novo custa caro na primeira vez que aparece. */
   .live .lineup,
   .live [data-pick-status] {
-    opacity: calc(1 - var(--out, 0) * 3);
+    opacity: min(var(--in, 1), 1 - var(--out, 0) * 3);
+    filter: blur(round((1 - var(--in, 1)) * 12px, 4px));
+  }
+  /* Na imagem, porque o filtro da carta já é do escurecer ao escolher. */
+  .live .card :global(img) {
+    opacity: var(--in, 1);
+    filter: blur(round((1 - var(--in, 1)) * 16px, 4px));
   }
   .live .screens {
     margin-top: -100svh;
@@ -371,12 +378,14 @@ const mid = (cards.length - 1) / 2;
         const pile = ((center.offsetLeft - slot.offsetLeft) / slot.offsetWidth) * 100;
         const i = Number(slot.dataset.i);
         const lift = `${i * i * 0.55}rem`;
-        a.add(
-          slot,
-          { x: [`${pile + i * 5}%`, "0%"], y: ["0rem", lift], rotate: [i * 1.5, i * 5], duration: 65, ease: "outQuad" },
-          60,
-        );
+        const wait = slots.indexOf(slot) * 6;
+        // O monte surge do desfoque; depois as cartas abrem uma a uma, em curva.
+        a.add(slot, { "--in": [0, 1], duration: 40, ease: "outQuad" }, 30 + wait);
+        a.add(slot, { x: [`${pile + i * 3}%`, "0%"], duration: 60, ease: "inOutSine" }, 55 + wait);
+        a.add(slot, { y: ["11rem", lift], duration: 75, ease: "outCubic" }, 40 + wait);
+        a.add(slot, { rotate: [i * 1.5 - 14, i * 5], duration: 70, ease: "outBack(1.4)" }, 45 + wait);
       }
+      a.add(board, { "--in": [0, 1], duration: 35, ease: "outQuad" }, 95);
       a.add(board, { "--out": [0, 1], duration: 90, ease: "inQuad" }, DEAL - 100).add({ duration: 1 }, DEAL - 1);
 
       const b = createTimeline({ defaults: { ease: "linear" }, autoplay: scrub(list) });

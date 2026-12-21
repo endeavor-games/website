@@ -6,10 +6,24 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 let lenis: Lenis | undefined;
 const smooth = () => {
   lenis?.destroy();
-  lenis = calm.matches ? undefined : new Lenis({ autoRaf: true, anchors: true, lerp: 0.12 });
+  lenis = calm.matches ? undefined : new Lenis({ autoRaf: true, lerp: 0.12 });
 };
 smooth();
 calm.addEventListener("change", smooth);
+
+// O Lenis tem `anchors`, mas deixa o navegador pular ao destino antes de animar, e a tela pisca.
+document.addEventListener("click", (e) => {
+  const a = (e.target as Element).closest<HTMLAnchorElement>("a[href*='#']:not(.skip)");
+  if (!lenis || !a || a.origin + a.pathname !== location.origin + location.pathname) return;
+  if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+  e.preventDefault();
+  lenis.scrollTo(a.hash, {
+    duration: 1.4,
+    easing: (t) => (1 - Math.cos(Math.PI * t)) / 2,
+    // Já no lugar, o navegador só atualiza o endereço e o ponto de partida do teclado.
+    onComplete: () => (location.hash = a.hash),
+  });
+});
 
 const top = document.querySelector<HTMLElement>("[data-top]")!;
 const toggleTop = () => top.classList.toggle("away", scrollY < innerHeight * 1.3);
