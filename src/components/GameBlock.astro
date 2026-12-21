@@ -12,20 +12,32 @@ const { data } = game;
 const actions = gameActions({ slug: game.id, ...data });
 ---
 
-<article class="border-t border-border py-12 sm:py-16">
+<article class="border-t border-border py-12 first-of-type:border-t-0 first-of-type:pt-0 sm:py-16">
   {
-    data.cover && (
-      <Image
-        src={data.cover}
-        alt={data.coverAlt ?? ""}
-        class="mb-8 w-full rounded-2xl border border-border"
-        widths={[640, 1024, 1600]}
-        sizes="(min-width: 1024px) 960px, 100vw"
-      />
+    data.cover ? (
+      <>
+        <a href={withBase(actions.learn)} class="block">
+          <Image
+            src={data.cover}
+            alt={data.coverAlt ?? ""}
+            class="aspect-square w-full rounded-2xl border border-border object-cover object-right sm:aspect-auto"
+            widths={[640, 1024, 1600, 2048]}
+            sizes="(min-width: 1024px) 960px, (min-width: 640px) 100vw, 150vw"
+            loading="eager"
+          />
+        </a>
+        <h3 class="mt-8 text-4xl font-extrabold tracking-tight sm:text-5xl">{data.title}</h3>
+      </>
+    ) : (
+      <h3
+        data-plate
+        class="flex min-h-56 items-end rounded-2xl border border-border bg-surface px-6 pb-6 text-[clamp(4rem,19vw,13rem)] font-extrabold leading-[0.85] tracking-tighter sm:min-h-96 sm:px-10 sm:pb-10"
+      >
+        {data.title}
+      </h3>
     )
   }
-  <h3 class="text-4xl font-extrabold tracking-tight sm:text-5xl">{data.title}</h3>
-  {data.status === "em-breve" && <p class="mt-2 text-muted">em breve</p>}
+  {data.status === "em-breve" && <p class="mt-6 text-muted">em breve</p>}
   <p class="mt-4 max-w-xl text-lg text-muted">{data.tagline}</p>
   <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
     {

@@ -28,7 +28,9 @@ cover: ./capa.png     # opcional
 coverAlt: Descrição da imagem   # obrigatório quando há cover
 screenshots:                    # opcional; lista de imagens na página do jogo
   - src: ./print.png
-    alt: Descrição da imagem    # obrigatório em cada item
+    alt: Descrição da imagem    # alt, title e text são obrigatórios em cada item
+    title: Título da tela
+    text: Uma ou duas frases sobre ela
 notice: Aviso curto             # opcional; texto discreto no fim da página do jogo
 order: 3
 ---

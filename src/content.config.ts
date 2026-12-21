@@ -14,7 +14,7 @@ const games = defineCollection({
         repoUrl: z.url().optional(),
         cover: image().optional(),
         coverAlt: z.string().optional(),
-        screenshots: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+        screenshots: z.array(z.object({ src: image(), alt: z.string(), title: z.string(), text: z.string() })).optional(),
         notice: z.string().optional(),
         order: z.number(),
       })
