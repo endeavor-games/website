@@ -1,0 +1,65 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { gameActions, sortGames } from "../lib/games";
+import { withBase } from "../lib/paths";
+
+const games = sortGames(
+  (await getCollection("games")).map((entry) => ({ entry, title: entry.data.title, order: entry.data.order })),
+).map((g) => g.entry);
+---
+
+<BaseLayout
+  title="Sobre"
+  description="A Endeavor Games faz jogos simples, em que o próprio jogo orienta o jogador."
+>
+  <section class="pt-12 pb-16 sm:pt-20">
+    <h1 class="max-w-3xl text-5xl font-extrabold leading-[1.05] tracking-tight [overflow-wrap:anywhere] sm:text-7xl">
+      Sobre a Endeavor Games
+    </h1>
+    <p class="mt-6 max-w-xl text-xl text-muted">Jogos fáceis de começar e difíceis de largar.</p>
+    <div class="mt-12 max-w-xl space-y-5 text-lg">
+      <p>
+        A gente faz jogos simples. Nada de manual e nada de tentar descobrir sozinho o que fazer: o próprio jogo
+        orienta quem está jogando, e dá para começar em poucos segundos.
+      </p>
+      <p>
+        Nós gostamos de jogos fáceis de entender e difíceis de largar. Por isso cuidamos do começo de cada jogo
+        tanto quanto do resto, para que ninguém desista antes de se divertir.
+      </p>
+      <p>
+        O código dos nossos jogos fica aberto no GitHub. Se bateu a curiosidade, é só dar uma olhada.
+      </p>
+    </div>
+  </section>
+
+  <section aria-labelledby="jogos-sobre" class="border-t border-border py-12 sm:py-16">
+    <h2 id="jogos-sobre" class="text-3xl font-extrabold tracking-tight">Nossos jogos</h2>
+    <ul class="mt-6 space-y-4">
+      {
+        games.map((g) => (
+          <li>
+            <a
+              href={withBase(gameActions({ slug: g.id, ...g.data }).learn)}
+              class="text-xl font-extrabold text-link underline-offset-4 hover:underline"
+            >
+              {g.data.title}
+            </a>
+            <span class="text-muted"> · {g.data.tagline}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8">
+      <a href={withBase("/#jogos")} class="font-semibold text-link underline-offset-4 hover:underline">
+        Ver todos os jogos
+      </a>
+    </p>
+  </section>
+
+  <p class="border-t border-border py-10">
+    <a href="https://github.com/endeavor-games" class="font-semibold text-link underline-offset-4 hover:underline">
+      Endeavor Games no GitHub
+    </a>
+  </p>
+</BaseLayout>

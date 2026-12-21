@@ -34,14 +34,14 @@ const actions = gameActions({ slug: game.id, ...data });
           href={actions.play}
           class="inline-flex items-center rounded-full bg-accent px-6 py-3 font-semibold text-on-accent no-underline"
         >
-          Jogar
+          Jogar<span class="sr-only"> {data.title}</span>
         </a>
       )
     }
-    <a href={withBase(actions.learn)} class="font-semibold text-link underline-offset-4 hover:underline">Conhecer</a>
+    <a href={withBase(actions.learn)} class="font-semibold text-link underline-offset-4 hover:underline">Conhecer<span class="sr-only"> {data.title}</span></a>
     {
       actions.repo && (
-        <a href={actions.repo} class="font-semibold text-link underline-offset-4 hover:underline">Código</a>
+        <a href={actions.repo} class="font-semibold text-link underline-offset-4 hover:underline">Código<span class="sr-only"> {data.title}</span></a>
       )
     }
   </div>
