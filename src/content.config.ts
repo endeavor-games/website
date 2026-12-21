@@ -19,11 +19,28 @@ const games = defineCollection({
         /** Legenda da capa na sequência de telas da home. */
         coverTitle: z.string().optional(),
         coverText: z.string().optional(),
-        screenshots: z.array(z.object({ src: image(), alt: z.string(), title: z.string(), text: z.string() })).optional(),
+        coverFacts: z.array(z.string()).optional(),
+        /** Recorte ampliado que sai da tela, na home. */
+        coverDetail: image().optional(),
+        /** Frase que explica o jogo na home. */
+        intro: z.string().optional(),
+        /** Cartas do paredão atrás do título, na home. */
+        wall: z.array(image()).optional(),
+        /** Posições do time; sem `src`, a vaga está aberta. */
+        lineup: z.array(z.object({ role: z.string(), src: image().optional(), alt: z.string().optional() })).optional(),
+        screenshots: z.array(z.object({
+              src: image(),
+              alt: z.string(),
+              title: z.string(),
+              text: z.string(),
+              facts: z.array(z.string()).optional(),
+              detail: image().optional(),
+            }),
+          ).optional(),
         /** Cores da seção do jogo na home. */
         colors: z.object({ bg: hex, fg: hex }).optional(),
         /** Cartas para experimentar na home. */
-        cards: z.array(z.object({ src: image(), alt: z.string(), pick: z.string() })).optional(),
+        cards: z.array(z.object({ src: image(), alt: z.string(), pick: z.string(), role: z.string() })).optional(),
         notice: z.string().optional(),
         order: z.number(),
       })

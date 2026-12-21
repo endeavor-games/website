@@ -9,15 +9,15 @@ const { title, home, away } = Astro.props;
 
 <div data-plate data-home={home}>
   <h3 class="sr-only">{title}</h3>
-  <p aria-hidden="true" class="font-display flex items-baseline gap-[0.18em] text-[clamp(5.5rem,24vw,20rem)] tabular-nums">
-    <span data-count class="inline-block min-w-[1.25em] text-right">{home}</span>
+  <p aria-hidden="true" class="font-display flex items-baseline justify-between text-[clamp(5.5rem,30vw,29rem)] tabular-nums">
+    <span data-count class="inline-block min-w-[1.25em]">{home}</span>
     <span class="text-[0.4em]">a</span>
     <span>{away}</span>
   </p>
   <div aria-hidden="true" class="mt-6 flex gap-[1%]">
     {
       Array.from({ length: home }, () => (
-        <svg viewBox="0 0 48 48" class="round w-full max-w-14">
+        <svg viewBox="0 0 48 48" class="round w-full">
           <path d="M10 6 L42 24 L10 42 Z" stroke-width="5" stroke-linejoin="round" />
         </svg>
       ))

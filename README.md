@@ -40,6 +40,9 @@ cards:                          # opcional; cartas para escolher na home
     pick: Frase que aparece ao escolher
 coverTitle: Título da capa     # opcional; legenda da capa na sequência de telas da home
 coverText: Texto da capa       # opcional
+intro: O que é o jogo          # opcional; uma frase na home
+wall: [./a.webp, ./b.webp]     # opcional; cartas do paredão atrás do título
+lineup: []                     # opcional; vagas do time (role, src e alt; sem src = vaga aberta)
 notice: Aviso curto             # opcional; texto discreto no fim da página do jogo
 order: 3
 ---
