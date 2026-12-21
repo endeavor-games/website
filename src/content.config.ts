@@ -1,0 +1,26 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+const games = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/games" }),
+  schema: ({ image }) =>
+    z
+      .object({
+        title: z.string(),
+        tagline: z.string(),
+        status: z.enum(["online", "em-breve"]),
+        playUrl: z.url().optional(),
+        repoUrl: z.url().optional(),
+        cover: image().optional(),
+        coverAlt: z.string().optional(),
+        screenshots: z.array(z.object({ src: image(), alt: z.string() })).optional(),
+        order: z.number(),
+      })
+      .refine((d) => !d.cover || (d.coverAlt && d.coverAlt.length > 0), {
+        message: "coverAlt é obrigatório quando há cover",
+        path: ["coverAlt"],
+      }),
+});
+
+export const collections = { games };
